@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Luttu MD | Session Generator</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;min-height:100vh;padding:25px 16px;
+ background:#080808;color:#fff;
+ font-family:Arial,sans-serif;
+ display:flex;align-items:center;justify-content:center
+}
+.wrap{width:100%;max-width:430px}
+header{text-align:center;margin-bottom:28px}
+header h2{color:#ff2525;letter-spacing:3px}
+header p{color:#999;font-size:12px;letter-spacing:2px}
+.card{
+ background:#151515;border:1px solid #333;
+ border-radius:16px;padding:25px;
+ box-shadow:0 0 25px #ff202018
+}
+h3{text-align:center;color:#ff3030;margin-top:0}
+label{display:block;margin:18px 0 8px;color:#ccc;font-size:13px}
+input,select{
+ width:100%;padding:14px;border-radius:8px;
+ border:1px solid #444;background:#080808;
+ color:white;font-size:16px;outline:none
+}
+.phone{display:grid;grid-template-columns:105px 1fr;gap:9px}
+button{
+ width:100%;margin-top:22px;padding:15px;
+ border:0;border-radius:8px;background:#e51d2a;
+ color:white;font-weight:bold;font-size:14px;
+ cursor:pointer
+}
+button:active{transform:scale(.98)}
+#result{
+ display:none;margin-top:20px;padding:15px;
+ border:1px dashed #e51d2a;border-radius:9px;
+ text-align:center;color:#ff5555
+}
+.note{font-size:12px;color:#999;text-align:center;line-height:1.6}
+.back{display:block;text-align:center;margin-top:22px;color:#ff5555;text-decoration:none}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<h2>LUTTUXER MD</h2>
+<p>WHATSAPP SESSION GENERATOR</p>
+</header>
+<div class="card">
+<h3>🔐 GET SESSION ID</h3>
+<p class="note">Connect your WhatsApp account to Luttu MD.</p>
+
+<label>WhatsApp Number</label>
+<div class="phone">
+<select id="country">
+<option value="91">🇮🇳 +91</option>
+<option value="1">🇺🇸 +1</option>
+<option value="44">🇬🇧 +44</option>
+<option value="971">🇦🇪 +971</option>
+<option value="94">🇱🇰 +94</option>
+</select>
+<input id="number" type="tel" placeholder="WhatsApp number">
+</div>
+
+<button type="button" onclick="generate()">GENERATE PAIRING CODE</button>
+
+<div id="result">
+<strong>PAIRING SERVICE NOT CONNECTED</strong>
+<p class="note">Secure pairing backend is not configured yet. No code has been generated.</p>
+</div>
+<p class="note">Your WhatsApp session must remain private. Never share your SESSION ID with anyone.</p>
+</div>
+<a class="back" href="/">← BACK TO HOME</a>
+</div>
+<script>
+function generate(){
+ const number=document.getElementById("number").value.replace(/\D/g,"");
+ const result=document.getElementById("result");
+ result.style.display="block";
+ if(number.length<6||number.length>15){
+  result.innerHTML="<strong>CHECK YOUR NUMBER</strong><p class='note'>Enter a valid WhatsApp number.</p>";
+  return;
+ }
+ result.innerHTML="<strong>PAIRING SERVICE NOT CONNECTED</strong><p class='note'>Your number is entered, but no WhatsApp pairing request was sent. Backend setup is still required.</p>";
+}
+</script>
+</body>
+</html>
